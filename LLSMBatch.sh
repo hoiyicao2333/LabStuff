@@ -1,6 +1,6 @@
 #!/bin/bash -l
 #SBATCH --job-name=lls_batch
-#SBATCH --output=/home/jhu/jhed!!! /slurm_logs/batch_LLS_%j.out
+#SBATCH --output=/home/jhu/<output_path_for_log>
 #SBATCH --partition=h100
 #SBATCH --exclude=gh111
 #SBATCH --gres=gpu:1
