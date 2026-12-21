@@ -1,6 +1,38 @@
 # LLSM processing pipeline instructions
 
+## Batch processing
+
+Automatically processes all channel & time points of all file without deconvolution
+
+`-in` 	txt file that lists absolute path to all the file in order
+
+`-roi` 	list of roi file for each input, in order of inputs
+
+`-o` 	path list of path to the output directory, in order of inputs.
+
+### example: 
+`sbatch srcatch_slajoie1/LLSMBatch.sh -in input.txt -roi roi.txt -o output.txt`
+
+input.txt
+
+`the whole path name after /Volume/Lajoie_Lab/`
+Right click on the file -> option key -> Copy "file" as Pathname
+<img width="250" src="https://github.com/user-attachments/assets/cc54c51e-9198-4cc2-a318-f854ba56953e" />
+
+
+roi.txt
+`the absolute .roi files you get from Fiji (see below), saved somewhere on skipjack. I save them in a temp folder in my home directory because they are very small`
+
+output.txt
+
+`/home/jhu/jhed/scratch_slajoie1/[path]`
+
+All the paths must be in the same order (so first row in all 3 files should correspond to one file, second row should correspond to one file, etc.)
+
+
 ##  CLI slurm job for a single file
+
+*Probably very useless, just use Napari for one file*
 
 (Starts at line 22, also remember to change the time, output log location, and number of cpus for sbatch settings. 4 hours should be fine for anything without deconv)
 
@@ -24,32 +56,6 @@
 
 This file has 2 channels, I am only doing the first channels and for 10 time points. I am doing 1 iteration of deconvolution, and the psf path that corresponds to it should be on the first line (first psf file. The second file doesn's matter (because I am not processing a second channel), but it has to be there. 
 
-## Batch processing
-
-`-in` 	txt file that lists absolute path to all the file in order
-
-`-roi` 	list of roi file for each input, in order of inputs
-
-`-o` 	path list of path to the output directory, in order of inputs.
-
-### example: 
-`sbatch scr4_slajoie1/LLSMBatch.sh -in input.txt -roi roi.txt -o output.txt`
-
-input.txt
-
-`the whole path name after /Volume/Lajoie_Lab/`
-Right click on the file -> option key -> Copy "file" as Pathname
-<img width="250" src="https://github.com/user-attachments/assets/cc54c51e-9198-4cc2-a318-f854ba56953e" />
-
-
-roi.txt
-`the .roi files you get from Fiji (see below)`
-
-output.txt
-
-`/home/jhu/jhed/scratch_slajoie1/path`
-
-All the paths must be in the same order (so first row in all 3 files should correspond to one file, second row should correspond to one file, etc.)
 
 
 ## Get ROI from Fiji
