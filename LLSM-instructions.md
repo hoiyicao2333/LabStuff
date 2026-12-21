@@ -30,35 +30,26 @@ This file has 2 channels, I am only doing the first channels and for 10 time poi
 
 `-roi` 	list of roi file for each input, in order of inputs
 
-`-o` 	(optional) path list of path to the output directory, in order of inputs. Defaults to the mirror path in LLSM_File_Output
+`-o` 	path list of path to the output directory, in order of inputs.
 
 ### example: 
-`sbatch scr4_slajoie1/LLSMBatch.sh -in temp/input.txt -roi roi.txt`
+`sbatch scr4_slajoie1/LLSMBatch.sh -in input.txt -roi roi.txt -o output.txt`
 
-temp/input.txt
+input.txt
 
-<img src="resources/Pasted%20image%2020261029214532.png" width="900">
+`the whole path name after /Volume/Lajoie_Lab/`
+Right click on the file -> option key -> Copy "file" as Pathname
+<img width="250" src="https://github.com/user-attachments/assets/cc54c51e-9198-4cc2-a318-f854ba56953e" />
 
-temp/roi.txt
 
-<img src="resources/Pasted%20image%2020261029214656.png" width="400">
+roi.txt
+`the .roi files you get from Fiji (see below)`
 
-without giving an output.txt, the outputs would be 
-1. /home/hcao34/data_slajoie1/LLSM_File_Output/hypothetical_dir1/PM_ADDED-03_CROPPED_DESKEWED_BATCH.ome.zarr
-2. /home/hcao34/data_slajoie1/LLSM_File_Output/hypothetical_dir1/PRE-NIST-03_CROPPED_DESKEWED_BATCH.ome.zarr
-3. /home/hcao34/data_slajoie1/LLSM_File_Output/hypothetical_dir2/PBS-01_CROPPED_DESKEWED_BATCH.ome.zarr
+output.txt
 
-To specify the output dir, attach an additional file that lists its path
-`sbatch scr4_slajoie1/LLSMBatch.sh -in temp/input.txt -roi roi.txt -o temp/output.txt`
+`/home/jhu/jhed/scratch_slajoie1/path`
 
-temp/output.txt
-
-<img src="resources/Pasted%20image%2020261029220147.png" width="300">
-
-This would put the output files to 
-1. /home/hcao34/alt_path1/PM_ADDED-03_CROPPED_DESKEWED_BATCH.ome.zarr
-2. /home/hcao34/alt_path2/PRE-NIST-03_CROPPED_DESKEWED_BATCH.ome.zarr
-3. /home/hcao34/alt_path3/PBS-01_CROPPED_DESKEWED_BATCH.ome.zarr
+All the paths must be in the same order (so first row in all 3 files should correspond to one file, second row should correspond to one file, etc.)
 
 
 ## Get ROI from Fiji
